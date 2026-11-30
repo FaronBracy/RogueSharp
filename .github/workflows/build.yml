@@ -1,0 +1,81 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore RogueSharp.sln
+
+      - name: Build
+        run: dotnet build RogueSharp.sln -c Release --no-restore
+
+      - name: Test
+        run: dotnet test RogueSharp.Test/RogueSharp.Test.csproj -c Release -f net10.0 --no-build --logger "console;verbosity=normal" --logger "trx;LogFileName=tests.trx" --results-directory artifacts/test-results
+
+      - name: Verify tests ran
+        shell: pwsh
+        run: |
+          [xml]$results = Get-Content artifacts/test-results/tests.trx -Raw
+          if ([int]$results.TestRun.ResultSummary.Counters.executed -eq 0) {
+            throw 'No tests executed.'
+          }
+
+      - name: Pack
+        run: dotnet pack RogueSharp/RogueSharp.csproj -c Release --no-build -o artifacts/packages
+
+      - name: Verify package target
+        shell: pwsh
+        run: |
+          $package = Get-ChildItem artifacts/packages/*.nupkg
+          if (@($package).Count -ne 1) {
+            throw 'Expected exactly one NuGet package.'
+          }
+          $archive = [System.IO.Compression.ZipFile]::OpenRead($package.FullName)
+          try {
+            $entries = $archive.Entries.FullName
+            if ($entries -notcontains 'lib/net10.0/RogueSharp.dll') {
+              throw 'Package is missing the net10.0 assembly.'
+            }
+            if ($entries | Where-Object { $_ -like 'lib/*' -and $_ -notlike 'lib/net10.0/*' }) {
+              throw 'Package contains a target other than net10.0.'
+            }
+          } finally {
+            $archive.Dispose()
+          }
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: test-results
+          path: artifacts/test-results/*.trx
+
+      - name: Upload package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: nuget-package
+          path: artifacts/packages/*.nupkg
+          if-no-files-found: error
