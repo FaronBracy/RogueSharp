@@ -161,7 +161,7 @@ namespace RogueSharp
          }
 
          AStarShortestPath<TCell> aStarShortestPath = new AStarShortestPath<TCell>( _map, _cardinalCost, _diagonalCost );
-     
+
          List<TCell> cells = aStarShortestPath.FindPath( (TCell) source, (TCell) destination );
          if ( cells == null )
          {
