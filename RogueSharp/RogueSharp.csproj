@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>5.0.0-pre4</Version>
+    <Version>5.0.0-pre5</Version>
     <Authors>Faron Bracy</Authors>
     <Company />
     <Description>
