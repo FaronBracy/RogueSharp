@@ -1,12 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>netstandard2.0;net6.0</TargetFrameworks>
-    <Version>5.0.0-pre4</Version>
+    <TargetFramework>net10.0</TargetFramework>
+    <Version>5.0.0-pre5</Version>
     <Authors>Faron Bracy</Authors>
     <Company />
     <Description>
- A .NET Standard class library providing map generation, path-finding, and field-of-view utilities frequently used in roguelikes or 2D tile based games. Inspired by libtcod
+ A .NET 10 class library providing map generation, path-finding, and field-of-view utilities frequently used in roguelikes or 2D tile based games. Inspired by libtcod
 
  New features:
    * Map and cell classes now have generic versions that are easier to inherit from.
@@ -21,10 +21,10 @@
    * Map.Clone is now virtual and generic so that it can be overridden in derived classes.
    * Removed IsInFov from Map and Cell classes (use FieldOfView class instead)
    * Removed IsExplored from Map and Cell classes
-   * Multi target .NET Standard 2.0 and .NET 6
+   * Target .NET 10
     </Description>
     <PackageReleaseNotes>
- A .NET Standard class library providing map generation, path-finding, and field-of-view utilities frequently used in roguelikes or 2D tile based games. Inspired by libtcod
+ A .NET 10 class library providing map generation, path-finding, and field-of-view utilities frequently used in roguelikes or 2D tile based games. Inspired by libtcod
 
  New features:
    * Map and cell classes now have generic versions that are easier to inherit from.
@@ -39,7 +39,7 @@
    * Map.Clone is now virtual and generic so that it can be overridden in derived classes.
    * Removed IsInFov from Map and Cell classes (use FieldOfView class instead)
    * Removed IsExplored from Map and Cell classes
-   * Multi target .NET Standard 2.0 and .NET 6
+   * Target .NET 10
     </PackageReleaseNotes>
     <Copyright>Copyright 2014-2023 Faron Bracy</Copyright>
     <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
@@ -51,7 +51,7 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <DocumentationFile>bin\Debug\netstandard1.0\RogueSharp.xml</DocumentationFile>
+    <DocumentationFile>bin\Debug\net10.0\RogueSharp.xml</DocumentationFile>
   </PropertyGroup>
   <ItemGroup>
     <None Include="..\LICENSE.txt" Pack="true" PackagePath="\"/>
